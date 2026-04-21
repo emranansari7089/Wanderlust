@@ -1,0 +1,106 @@
+/* ---------- Form Container ---------- */
+.listing-form {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+  margin-top: 2rem;
+  transition: transform 0.3s ease;
+  animation: slideDown 0.7s ease-out; /* ✨ Added smooth entry animation */
+}
+
+.listing-form:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Headline ---------- */
+.listing-form h3 {
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  animation: fadeIn 1s ease-in; /* ✨ Headline fade-in */
+}
+
+/* ---------- Labels ---------- */
+.form-table {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- Inputs ---------- */
+.form-control {
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+.form-control:focus {
+  border-color: #ff424d;
+  box-shadow: 0 0 6px rgba(255, 66, 77, 0.3);
+}
+
+/* ---------- Add Button ---------- */
+.add-btn {
+  background-color: #ff424d;
+  color: #fafafa;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+  animation: fadeIn 1.2s ease-in; /* ✨ Button fades in with delay */
+}
+.add-btn:hover {
+  background-color: #e33a44;
+  color: #fafafa;
+  transform: scale(1.03);
+}
+
+/* ---------- File Input ---------- */
+input[type="file"] {
+  border: 1px dashed #ccc;
+  background-color: #fafafa;
+}
+
+/* ---------- Valid/Invalid Feedback ---------- */
+.valid-feedback,
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+/* ---------- Animation Keyframes ---------- */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile responsive tweaks for form pages */
+@media (max-width: 768px) {
+  .listing-form {
+    padding: 1.2rem;
+    margin-top: 1rem;
+  }
+  .form-control {
+    font-size: 0.95rem;
+  }
+  .add-btn {
+    width: 100%;
+    padding: 0.75rem;
+  }
+}

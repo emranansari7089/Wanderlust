@@ -1,0 +1,223 @@
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/index.css" />
+
+<div id="filters">
+  <div class="filters-left">
+    <a href="/listings" class="filter <%= !currentCategory ? 'active' : '' %>">
+      <i class="fa-solid fa-border-all"></i>
+      <p>All</p>
+    </a>
+    <a
+      href="/listings?category=Trending"
+      class="filter <%= currentCategory === 'Trending' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-fire"></i>
+      <p>Trending</p>
+    </a>
+    <a
+      href="/listings?category=Rooms"
+      class="filter <%= currentCategory === 'Rooms' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-bed"></i>
+      <p>Rooms</p>
+    </a>
+    <a
+      href="/listings?category=Arctic"
+      class="filter <%= currentCategory === 'Arctic' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-snowflake"></i>
+      <p>Arctic</p>
+    </a>
+    <a
+      href="/listings?category=Farms"
+      class="filter <%= currentCategory === 'Farms' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-tractor"></i>
+      <p>Farms</p>
+    </a>
+    <a
+      href="/listings?category=Camping"
+      class="filter <%= currentCategory === 'Camping' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-campground"></i>
+      <p>Camping</p>
+    </a>
+    <a
+      href="/listings?category=Amazing Pools"
+      class="filter <%= currentCategory === 'Amazing Pools' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-person-swimming"></i>
+      <p>Amazing Pools</p>
+    </a>
+    <a
+      href="/listings?category=Iconic Cities"
+      class="filter <%= currentCategory === 'Iconic Cities' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-mountain-city"></i>
+      <p>Iconic Cities</p>
+    </a>
+    <a
+      href="/listings?category=Mountains"
+      class="filter <%= currentCategory === 'Mountains' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-mountain-sun"></i>
+      <p>Mountains</p>
+    </a>
+    <a
+      href="/listings?category=Castles"
+      class="filter <%= currentCategory === 'Castles' ? 'active' : '' %>"
+    >
+      <i class="fa-brands fa-fort-awesome-alt"></i>
+      <p>Castles</p>
+    </a>
+    <a
+      href="/listings?category=Boats"
+      class="filter <%= currentCategory === 'Boats' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-ship"></i>
+      <p>Boats</p>
+    </a>
+    <a
+      href="/listings?category=Beaches"
+      class="filter <%= currentCategory === 'Beaches' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <p>Beaches</p>
+    </a>
+  </div>
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="switchCheckDefault"
+      />
+      <label class="form-check-label" for="switchCheckDefault">
+        After taxes
+      </label>
+    </div>
+  </div>
+</div>
+
+<% if (!currentCategory && trendingListings && trendingListings.length > 0) { %>
+<div class="container mt-4">
+  <h2 class="trending-title">
+    <i class="fa-solid fa-fire text-danger"></i>
+    Trending Places
+    <small class="text-muted fs-6">(Featured by owners)</small>
+  </h2>
+  <div class="trending-wrapper">
+    <div class="trending-scroll" id="trendingScroll">
+      <% for(let listing of trendingListings) { %>
+      <div class="trending-card-container">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <div class="card listing-card">
+            <div class="trending-badge">
+              <i class="fa-solid fa-fire"></i> Featured
+            </div>
+            <img
+              src="<%=listing.image.url%>"
+              class="card-img-top"
+              alt="listing_image"
+            />
+            <div class="card-body">
+              <p class="card-text">
+                <b><%= listing.title %></b> <br />
+                ₹ <%= listing.price != null ?
+                listing.price.toLocaleString("en-IN") + " / night" : "N/A" %>
+                <i class="tax-info">&nbsp;&nbsp;+18% GST</i>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <% } %>
+    </div>
+    <div class="trending-controls">
+      <button class="left" id="trendLeft">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="right" id="trendRight">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+<% } %> <% if (allListings.length === 0 && searchQuery) { %>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col text-center">
+      <h3>No listings found in "<%= searchQuery %>"</h3>
+      <p class="text-muted">
+        Try searching for a different country or check out all listings
+      </p>
+      <a href="/listings" class="btn btn-dark mt-3">View All Listings</a>
+    </div>
+  </div>
+</div>
+<% } else { %>
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+  <% for (let listing of allListings){ %>
+  <a href="/listings/<%= listing._id %>" class="listing-link">
+    <div class="card col listing-card">
+      <img
+        src="<%=listing.image.url%>"
+        class="card-img-top"
+        alt="listing_image"
+      />
+      <div class="card-body">
+        <p class="card-text">
+          <b><%= listing.title %></b> <br />
+          ₹ <%= listing.price != null ? listing.price.toLocaleString("en-IN") +
+          " / night" : "N/A" %>
+          <i class="tax-info">&nbsp;&nbsp;+18% GST</i>
+        </p>
+      </div>
+    </div>
+  </a>
+  <% } %>
+</div>
+<% } %>
+
+<script>
+  const taxSwitch = document.getElementById("switchCheckDefault");
+  taxSwitch.addEventListener("click", () => {
+    const taxInfo = document.getElementsByClassName("tax-info");
+    for (const info of taxInfo) {
+      info.style.display = info.style.display !== "inline" ? "inline" : "none";
+    }
+  });
+
+
+   // Trending horizontal scroll controls
+  (function () {
+    const scrollEl = document.getElementById("trendingScroll");
+    const leftBtn = document.getElementById("trendLeft");
+    const rightBtn = document.getElementById("trendRight");
+    if (!scrollEl) return;
+
+    const scrollAmount = 300;
+
+    const updateControls = () => {
+      if (scrollEl.scrollWidth <= scrollEl.clientWidth) {
+        // not scrollable
+        leftBtn.style.display = rightBtn.style.display = "none";
+      } else {
+        leftBtn.style.display = rightBtn.style.display = "";
+      }
+    };
+
+    leftBtn.addEventListener("click", () => {
+      scrollEl.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+    });
+
+    rightBtn.addEventListener("click", () => {
+      scrollEl.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    });
+
+    window.addEventListener("resize", updateControls);
+    updateControls();
+  })();
+</script>

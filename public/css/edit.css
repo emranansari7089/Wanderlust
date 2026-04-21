@@ -1,0 +1,179 @@
+/* ---------- Form Container ---------- */
+.listing-form {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+  margin-top: 2rem;
+  transition: transform 0.3s ease;
+  animation: slideDown 0.7s ease-out; /* Added animation */
+}
+
+.listing-form:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Headline ---------- */
+.listing-form h3 {
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  animation: fadeIn 1s ease-in; /* Subtle fade-in for headline */
+}
+
+/* ---------- Labels ---------- */
+.form-table {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- Inputs ---------- */
+.form-control {
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #ff424d;
+  box-shadow: 0 0 6px rgba(255, 66, 77, 0.3);
+}
+
+/* ---------- Buttons ---------- */
+.edit-btn {
+  background-color: #ff424d;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background-color: #e33a44;
+  transform: scale(1.03);
+}
+
+/* ---------- Valid/Invalid Feedback ---------- */
+.valid-feedback,
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+/* ---------- Image Preview Section ---------- */
+.listing-card-preview {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.listing-card-preview:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.preview-img {
+  height: 250px;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.listing-card-preview .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+  display: flex;
+  align-items: center;
+}
+
+.overlay span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.no-image-placeholder {
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.no-image-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.no-image-placeholder p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  color: #6c757d;
+}
+
+.input-group-text i {
+  font-size: 1.1rem;
+}
+
+.form-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Animation Keyframes ---------- */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .listing-form {
+    padding: 1.2rem;
+    margin-top: 1rem;
+  }
+  .listing-card-preview {
+    max-width: 100%;
+  }
+  .preview-img, .no-image-placeholder {
+    height: 180px;
+  }
+  .form-control {
+    font-size: 0.95rem;
+  }
+}

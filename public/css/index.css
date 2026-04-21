@@ -1,0 +1,318 @@
+/* SEARCH BAR */
+.search-bar {
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.search-bar .input-group {
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+.search-bar input {
+  border-radius: 2rem 0 0 2rem !important;
+  padding-left: 1.5rem;
+  border: 1px solid #ddd;
+}
+
+.search-bar .btn {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.search-bar .btn-success {
+  border-radius: 0 2rem 2rem 0;
+}
+
+.search-bar .btn-outline-secondary {
+  border-radius: 0 2rem 2rem 0;
+  margin-left: 0.5rem;
+}
+
+/* No Results Message */
+.no-results {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.no-results h3 {
+  color: #222;
+  margin-bottom: 1rem;
+}
+
+.no-results .text-muted {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* FILTER BAR */
+  #filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filters-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .filter {
+    text-align: center;
+    color: #484848;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.8rem;
+  }
+
+  .filter:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+    cursor: pointer;
+    background-color: #f8f9fa;
+  }
+
+  .filter.active {
+    background-color: #222;
+    color: white;
+  }
+
+  .filter i {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .filter p {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* TAX TOGGLE */
+  .tax-toggle {
+    border: 1px solid #ddd;
+    height: 3rem;
+    border-radius: 2rem;
+    padding: 0.7rem 1.2rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .tax-info {
+    display: none;
+  }
+
+  /* LISTINGS GRID */
+  .listing-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .listing-card {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  .trending-title {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f8f9fa;
+  }
+
+  .trending-title i {
+    margin-right: 0.5rem;
+  }
+
+  .trending-badge {
+  position: absolute;
+  top: 0.6rem; /* move slightly higher */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(220, 53, 69, 0.95);
+    padding: 0.45rem 0.9rem;
+    border-radius: 1.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    z-index: 1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+  }
+
+  .trending-badge i {
+    margin-right: 0.3rem;
+    animation: flame 1.5s infinite;
+  }
+
+/* Trending horizontal scroll container */
+.trending-wrapper {
+  position: relative;
+}
+.trending-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.5rem 0;
+  scrollbar-width: thin;
+}
+.trending-scroll::-webkit-scrollbar {
+  display: none; /* hide default scrollbar in webkit browsers */
+}
+/* hide scrollbar for Firefox */
+.trending-scroll {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.trending-card-container {
+  min-width: 18rem; /* width of each card in the scroll */
+  flex: 0 0 auto;
+}
+/* Make images uniform */
+.trending-card-container .card {
+  height: 26rem; /* fixed height for uniformity */
+  overflow: hidden;
+}
+.trending-card-container .card img {
+  width: 100%;
+  height: 16rem; /* consistent image height */
+  object-fit: cover;
+  display: block;
+}
+.trending-card-container .card .card-body {
+  height: calc(26rem - 16rem); /* fill remaining space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trending-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  pointer-events: none;
+}
+.trending-controls button {
+  pointer-events: auto;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.trending-controls .left { position: absolute; left: -10px; }
+.trending-controls .right { position: absolute; right: -10px; }
+
+  @keyframes flame {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .listing-card img {
+    height: 20rem;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .listing-card .card-body {
+    padding: 0.8rem 0.5rem;
+  }
+
+  .listing-card b {
+    font-weight: 600;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    #filters {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filters-left {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tax-toggle {
+      margin-top: 0.7rem;
+    }
+      .trending-card-container {
+        min-width: 16rem;
+      }
+      .trending-card-container .card {
+        height: auto;
+      }
+      .trending-card-container .card img {
+        height: 12rem;
+      }
+  }
+
+  @media (max-width: 480px) {
+    .trending-card-container {
+      min-width: 14rem;
+    }
+    .trending-scroll {
+      gap: 0.75rem;
+    }
+    .filter p { font-size: 0.75rem; }
+    .filter i { font-size: 1.1rem; }
+  }
+
+  /* Listing Cards - faster slide up */
+.listing-card {
+  animation: fadeUp 0.5s ease-out;
+}
+
+@keyframes fadeUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Filter bar - faster fade in */
+#filters {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

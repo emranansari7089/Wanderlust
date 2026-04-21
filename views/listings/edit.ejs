@@ -1,0 +1,160 @@
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/edit.css" />
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="listing-form">
+        <h3>Edit Listing</h3>
+
+        <form
+          method="POST"
+          action="/listings/<%= listing._id %>?_method=PUT"
+          novalidate
+          class="needs-validation"
+          enctype="multipart/form-data"
+        >
+          <div class="mb-3">
+            <label for="title" class="form-table">Title</label>
+            <input
+              name="listing[title]"
+              type="text"
+              value="<%= listing.title %>"
+              class="form-control"
+              required
+            />
+            <div class="valid-feedback">Title looks good!</div>
+            <div class="invalid-feedback">Please add a valid Title!</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-table">Description</label>
+            <textarea
+              name="listing[description]"
+              rows="3"
+              class="form-control"
+              required
+            >
+<%= listing.description %></textarea
+            >
+            <div class="invalid-feedback">Please write a short description</div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Current Image</label>
+            <div class="card listing-card-preview">
+              <% if(listing.image && listing.image.url) { %>
+              <img
+                src="<%= listing.image.url%>"
+                class="card-img preview-img"
+                alt="Current listing image"
+              />
+              <div class="overlay">
+                <span class="text-white">Current Image</span>
+              </div>
+              <% } else { %>
+              <div class="no-image-placeholder">
+                <i class="fas fa-image"></i>
+                <p>No image available</p>
+              </div>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="image" class="form-label">Update Image</label>
+            <div class="input-group">
+              <input
+                id="image"
+                name="listing[image]"
+                type="file"
+                class="form-control"
+                accept="image/*"
+              />
+              <label class="input-group-text" for="image">
+                <i class="fas fa-upload"></i>
+              </label>
+            </div>
+            <div class="form-text">
+              Choose a new image to update the current one
+            </div>
+          </div>
+          <div class="row">
+            <div class="mb-3 col-md-4">
+              <label for="price" class="form-table">Price</label>
+              <input
+                name="listing[price]"
+                type="number"
+                value="<%= listing.price %>"
+                class="form-control"
+                required
+              />
+              <div class="invalid-feedback">Price should be valid</div>
+            </div>
+
+            <div class="mb-3 col-md-8">
+              <label for="country" class="form-table">Country</label>
+              <input
+                name="listing[country]"
+                type="text"
+                value="<%= listing.country %>"
+                class="form-control"
+                required
+              />
+              <div class="invalid-feedback">Country name should be valid</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-table">Location</label>
+            <input
+              name="listing[location]"
+              type="text"
+              value="<%= listing.location %>"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Location should be valid</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="category" class="form-table">Category</label>
+            <select name="listing[category]" class="form-control" required>
+              <option value="" disabled <%= !listing.category ? 'selected' : '' %>>Select a category</option>
+              <% const categories = ["Rooms", "Iconic Cities", "Mountains", "Castles", "Amazing Pools", "Camping", "Farms", "Arctic", "Beaches", "Boats"] %>
+              <% for (let cat of categories) { %>
+                <option value="<%= cat %>" <%= listing.category === cat ? 'selected' : '' %>><%= cat %></option>
+              <% } %>
+            </select>
+            <div class="invalid-feedback">Please select a category</div>
+          </div>
+
+          <% if (currentUser && listing.owner.equals(currentUser._id)) { %>
+          <div class="mb-3">
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="isTrending"
+                name="listing[isTrending]"
+                <%= listing.isTrending ? 'checked' : '' %>
+              />
+              <label class="form-check-label" for="isTrending">
+                <i class="fa-solid fa-fire text-danger"></i> Mark as Trending
+              </label>
+            </div>
+            <small class="text-muted">Only you can mark your listing as trending</small>
+          </div>
+          <% } %>
+
+          <div class="d-flex justify-content-between mt-3">
+            <button class="btn btn-success">Save Changes</button>
+            <a href="/listings/<%= listing._id %>" class="btn btn-outline-dark"
+              >Cancel</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

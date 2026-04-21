@@ -1,0 +1,127 @@
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/new.css" />
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="listing-form">
+        <h3>Create a New Listing</h3>
+
+        <form
+          method="POST"
+          action="/listings"
+          novalidate
+          class="needs-validation"
+          enctype="multipart/form-data"
+        >
+          <div class="mb-3">
+            <label for="title" class="form-table">Title</label>
+            <input
+              name="listing[title]"
+              type="text"
+              placeholder="Add a catchy title"
+              class="form-control"
+              required
+            />
+            <div class="valid-feedback">Title looks good!</div>
+            <div class="invalid-feedback">Please add a valid Title!</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-table">Description</label>
+            <textarea
+              name="listing[description]"
+              rows="3"
+              placeholder="Write a short description about your listing..."
+              class="form-control"
+              required
+            ></textarea>
+            <div class="invalid-feedback">Please write a short description</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="image" class="form-table">Upload Listing Image</label>
+            <input
+              name="listing[image]"
+              type="file"
+              class="form-control"
+              accept="image/*"
+              required
+            />
+          </div>
+
+          <div class="row">
+            <div class="mb-3 col-md-4">
+              <label for="price" class="form-table">Price</label>
+              <input
+                name="listing[price]"
+                placeholder="1200"
+                class="form-control"
+                required
+              />
+              <div class="invalid-feedback">Price should be valid</div>
+            </div>
+
+            <div class="mb-3 col-md-8">
+              <label for="country" class="form-table">Country</label>
+              <input
+                name="listing[country]"
+                type="text"
+                placeholder="Nepal"
+                class="form-control"
+                required
+              />
+              <div class="invalid-feedback">Country name should be valid</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="category" class="form-table">Category</label>
+            <select name="listing[category]" class="form-control" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Rooms">Rooms</option>
+              <option value="Iconic Cities">Iconic Cities</option>
+              <option value="Mountains">Mountains</option>
+              <option value="Castles">Castles</option>
+              <option value="Amazing Pools">Amazing Pools</option>
+              <option value="Camping">Camping</option>
+              <option value="Farms">Farms</option>
+              <option value="Arctic">Arctic</option>
+              <option value="Beaches">Beaches</option>
+              <option value="Boats">Boats</option>
+            </select>
+            <div class="invalid-feedback">Please select a category</div>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="isTrending"
+                name="listing[isTrending]"
+              />
+              <label class="form-check-label" for="isTrending">
+                Mark as Trending
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-table">Location</label>
+            <input
+              name="listing[location]"
+              type="text"
+              placeholder="Birgunj, Kathmandu"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Location should be valid</div>
+          </div>
+
+          <button class="btn add-btn mt-3">Add Listing</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

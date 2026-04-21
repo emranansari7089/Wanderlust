@@ -1,0 +1,105 @@
+<link rel="stylesheet" href="/css/navbar.css" />
+
+<nav class="navbar bg-body-light border-bottom sticky-top">
+  <div class="container-fluid position-relative">
+    <!-- Brand -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+    </a>
+
+    <!-- Left: Explore (hidden on mobile) -->
+    <div class="navbar-nav d-none d-md-flex">
+      <a class="nav-link nav-listing" href="/listings">Explore</a>
+    </div>
+
+    <!-- Middle: Search Bar (hidden on mobile) -->
+    <div class="search-wrapper d-none d-md-block">
+      <form class="d-flex" role="search" action="/listings" method="GET">
+        <input
+          class="form-control me-2 search-inp"
+          type="search"
+          name="country"
+          placeholder="Search by country"
+          aria-label="Search"
+          value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+        />
+        <button class="btn btn-outline search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>Search
+        </button>
+      </form>
+    </div>
+
+    <!-- Right: Airbnb your home (hidden on mobile) -->
+    <div class="d-none d-md-flex ms-auto">
+      <a class="nav-link nav-listing" href="/listings/new">Airbnb your home</a>
+      
+      <!-- Desktop Toggle button -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mobileMenu"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-user"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Toggle button -->
+    <button
+      class="navbar-toggler d-md-none ms-auto"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mobileMenu"
+      aria-controls="mobileMenu"
+      aria-expanded="false"
+      aria-label="Toggle menu"
+    >
+      <i class="fa-solid fa-bars"></i>
+      <i class="fa-solid fa-user"></i>
+    </button>
+
+    <!-- Collapsible Mobile Menu - Popup style -->
+    <div class="collapse" id="mobileMenu">
+      <div class="navbar-nav flex-column">
+        <!-- Mobile Search -->
+        <div class="mobile-search-wrapper d-md-none">
+          <form class="d-flex" role="search" action="/listings" method="GET">
+            <input
+              class="form-control search-inp"
+              type="search"
+              name="country"
+              placeholder="Search by country"
+              aria-label="Search"
+              value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+            />
+            <button class="btn search-btn" type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Mobile: Airbnb your home -->
+        <a class="nav-link account d-md-none" href="/listings/new">
+          <i class="fa-solid fa-home"></i> Airbnb your home
+        </a>
+
+        <!-- Divider -->
+        <hr class="dropdown-divider d-md-none my-2" />
+
+        <!-- Auth Links -->
+        <% if(!currUser) { %>
+        <a class="nav-link account" href="/signup">Sign Up</a>
+        <a class="nav-link account" href="/login">Login</a>
+        <% } %> <% if(currUser) { %>
+        <a class="nav-link logout-link" href="/logout">
+          <i class="fa-solid fa-right-from-bracket"></i> &nbsp; Logout
+        </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

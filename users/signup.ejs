@@ -1,0 +1,72 @@
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/signup.css">
+
+<div class="signup-container">
+  <div class="signup-card">
+    <h2>Sign Up for Wanderlust</h2>
+    <form action="/signup" method="POST" class="needs-validation" novalidate>
+      
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          name="username"
+          id="username"
+          type="text"
+          class="form-control"
+          placeholder="Enter your username"
+          required
+        />
+        <div class="valid-feedback">Username looks good!</div>
+        <div class="invalid-feedback">Please enter a valid username!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          name="email"
+          id="email"
+          type="email"
+          class="form-control"
+          placeholder="Enter your email"
+          required
+        />
+        <div class="invalid-feedback">Please enter a valid email!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          name="password"
+          id="password"
+          type="password"
+          class="form-control"
+          placeholder="Enter your password"
+          required
+        />
+        <div class="invalid-feedback">Please enter a password!</div>
+      </div>
+
+      <button class="btn btn-signup">Sign Up</button>
+
+      <div class="signup-footer">
+        I have already an account? <a href="/login">Login</a>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Bootstrap form validation
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>

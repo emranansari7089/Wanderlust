@@ -1,0 +1,137 @@
+/* --- Listing Card --- */
+.listing-card {
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  margin-bottom: 2rem;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  animation: fadeUp 0.8s ease-out; /*  Added smooth entry animation */
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+}
+
+.listing-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.listing-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  animation: fadeIn 1s ease-in; /*  Smooth fade-in for title */
+}
+
+.listing-card .card-body {
+  padding: 1.5rem;
+}
+
+.listing-card p {
+  margin-bottom: 0.6rem;
+  color: #555;
+}
+
+.listing-card .price {
+  font-weight: 700;
+  color: #ff424d;
+  font-size: 1.2rem;
+}
+
+.btns a,
+.btns button {
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.btns a:hover,
+.btns button:hover {
+  transform: translateY(-2px);
+}
+
+.btn-edit {
+  background-color: #ff424d;
+  border: none;
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background-color: #e33a44;
+}
+
+/* --- Review Section --- */
+.review-form textarea {
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+.review-form button {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  background-color: #ff424d;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.review-form button:hover {
+  background-color: #e33a44;
+}
+
+/*--- Review Card --- */
+.review-card {
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+  animation: fadeUp 0.9s ease-out; /* Added same entry animation */
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+}
+
+/* --- Animations --- */
+@keyframes fadeUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .listing-card img {
+    height: 200px;
+  }
+  .delBtn {
+    width: 100%;
+  }
+  .listing-title {
+    font-size: 1.4rem;
+  }
+  .btns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .btns a, .btns button {
+    margin-right: 0;
+  }
+}
